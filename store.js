@@ -83,7 +83,9 @@
   /* ---------- render ---------- */
   function renderCats() {
     var box = $("#cats"); box.innerHTML = "";
-    CATS.forEach(function (c) {
+    var list = CATS.slice();
+    if (list.indexOf("عروض") < 0) list.splice(1, 0, "عروض");
+    list.forEach(function (c) {
       var b = el("button", "chip" + (state.cat === c ? " on" : ""), c);
       b.onclick = function () { state.cat = c; renderCats(); renderGrid(); };
       box.appendChild(b);
@@ -93,11 +95,15 @@
   function filtered() {
     var q = state.q.trim().toLowerCase();
     return products.filter(function (p) {
-      var okCat = state.cat === "الكل" || p.cat === state.cat;
+      var okCat = state.cat === "الكل"
+        || (state.cat === "عروض" ? hasDiscount(p) : p.cat === state.cat);
       var okQ = !q || (p.name + " " + (p.desc || "") + " " + p.cat).toLowerCase().indexOf(q) >= 0;
       return okCat && okQ;
     });
   }
+
+  function hasDiscount(p) { return p.oldPrice && Number(p.oldPrice) > Number(p.price); }
+  function discPct(p) { return hasDiscount(p) ? Math.round((1 - p.price / p.oldPrice) * 100) : 0; }
 
   function renderGrid() {
     var grid = $("#grid"); grid.innerHTML = "";
@@ -109,12 +115,15 @@
       var img = el("img"); img.loading = "lazy"; img.alt = p.name;
       img.src = p.img || "placeholder.svg";
       pic.appendChild(img);
-      pic.appendChild(el("span", "ph", "صورة توضيحية"));
+      if (hasDiscount(p)) pic.appendChild(el("span", "badge", "خصم " + discPct(p) + "٪"));
       pic.onclick = function () { openProduct(p); };
       var body = el("div", "body");
       var h = el("h3", null, p.name); h.onclick = function () { openProduct(p); };
       body.appendChild(h);
-      body.appendChild(el("div", "price", money(p.price)));
+      var pb = el("div", "price");
+      if (hasDiscount(p)) pb.innerHTML = money(p.price) + " <s>" + money(p.oldPrice) + "</s>";
+      else pb.textContent = money(p.price);
+      body.appendChild(pb);
       var add = el("button", "add", "أضف للسلة");
       add.onclick = function () { addToCart(p.id); };
       body.appendChild(add);
@@ -127,7 +136,10 @@
     var v = $("#productView"); v.innerHTML = "";
     var img = el("img"); img.src = p.img || "placeholder.svg"; img.alt = p.name;
     v.appendChild(img);
-    v.appendChild(el("div", "p", money(p.price)));
+    var pv = el("div", "p");
+    if (hasDiscount(p)) pv.innerHTML = money(p.price) + '<span class="pv-old">' + money(p.oldPrice) + '</span><span class="pv-badge">وفّر ' + money(p.oldPrice - p.price) + '</span>';
+    else pv.textContent = money(p.price);
+    v.appendChild(pv);
     v.appendChild(el("div", "d", p.desc || ""));
     var note = el("div", "note");
     note.innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br><b>الدفع:</b> كاش عند الاستلام، وعربون " + CFG.deposit + " ج على فودافون كاش (" + CFG.vodafoneCash + ") قبل ما نجهّز الطلب.";
@@ -304,6 +316,38 @@
     });
   }
 
+  /* ---------- عروض رأس السنة ---------- */
+  function renderOffers() {
+    var banner = $("#nyBanner"), sec = $("#offers"), row = $("#offersRow");
+    if (!banner || !sec || !row) return;
+    var end = new Date("2027-01-01T00:00:00");
+    if (new Date() >= end) { banner.hidden = true; sec.hidden = true; return; }
+    banner.hidden = false;
+    var deals = products.filter(hasDiscount).slice().sort(function (a, b) { return discPct(b) - discPct(a); }).slice(0, 8);
+    if (!deals.length) { sec.hidden = true; return; }
+    sec.hidden = false; row.innerHTML = "";
+    deals.forEach(function (p) {
+      var card = el("article", "card");
+      var pic = el("div", "pic");
+      var img = el("img"); img.loading = "lazy"; img.alt = p.name; img.src = p.img || "placeholder.svg";
+      pic.appendChild(img);
+      pic.appendChild(el("span", "badge", "خصم " + discPct(p) + "٪"));
+      pic.onclick = function () { openProduct(p); };
+      card.appendChild(pic);
+      var body = el("div", "body");
+      var h = el("h3", null, p.name); h.onclick = function () { openProduct(p); };
+      body.appendChild(h);
+      var pb = el("div", "price");
+      pb.innerHTML = money(p.price) + " <s>" + money(p.oldPrice) + "</s>";
+      body.appendChild(pb);
+      var add = el("button", "add", "أضف للسلة");
+      add.onclick = function () { addToCart(p.id); };
+      body.appendChild(add);
+      card.appendChild(body);
+      row.appendChild(card);
+    });
+  }
+
   /* ---------- settings from firestore ---------- */
   function loadSettings(done) {
     if (!fbOk) return done();
@@ -343,7 +387,7 @@
       loadProducts(function (arr) {
         products = arr;
         loadCart();
-        renderCats(); renderGrid(); renderCart();
+        renderCats(); renderGrid(); renderCart(); renderOffers();
       });
     });
 

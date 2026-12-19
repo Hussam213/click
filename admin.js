@@ -60,6 +60,7 @@
         products.push({
           id: d.id, name: v.name || "", price: Number(v.price || 0), cat: v.cat || "منتجات",
           desc: v.desc || "", img: v.img || "", active: v.active !== false,
+          oldPrice: Number(v.oldPrice || 0),
           order: v.order == null ? 999 : Number(v.order)
         });
       });
@@ -80,7 +81,8 @@
       var meta = document.createElement("div"); meta.className = "meta";
       var b = document.createElement("b"); b.textContent = p.name; meta.appendChild(b);
       var s = document.createElement("small");
-      s.textContent = money(p.price) + " • " + p.cat + (p.active ? "" : " • مخفي");
+      var disc = (p.oldPrice && p.oldPrice > p.price) ? (" • قبل الخصم " + money(p.oldPrice)) : "";
+      s.textContent = money(p.price) + disc + " • " + p.cat + (p.active ? "" : " • مخفي");
       meta.appendChild(s);
       row.appendChild(meta);
       var acts = document.createElement("div"); acts.className = "acts";
@@ -98,6 +100,7 @@
     $("#formTitle").textContent = "تعديل: " + p.name;
     $("#fId").value = p.id; $("#fName").value = p.name; $("#fPrice").value = p.price;
     $("#fCat").value = p.cat; $("#fDesc").value = p.desc; $("#fOrder").value = p.order;
+    $("#fOld").value = p.oldPrice || ""; updateDiscHint();
     $("#fActive").value = p.active ? "1" : "0";
     currentImg = p.img || "";
     var prev = $("#imgPrev");
@@ -109,8 +112,17 @@
     $("#formTitle").textContent = "إضافة منتج";
     $("#fId").value = ""; $("#fName").value = ""; $("#fPrice").value = ""; $("#fDesc").value = "";
     $("#fOrder").value = products.length + 1; $("#fActive").value = "1";
-    $("#fImg").value = ""; $("#fImgUrl").value = ""; currentImg = "";
+    $("#fImg").value = ""; $("#fImgUrl").value = ""; $("#fOld").value = ""; currentImg = "";
+    updateDiscHint();
     $("#imgPrev").classList.add("hidden");
+  }
+
+  function updateDiscHint() {
+    var pr = Number($("#fPrice").value) || 0, ol = Number($("#fOld").value) || 0, h = $("#discHint");
+    if (!h) return;
+    if (ol > pr && pr > 0) h.textContent = "الخصم: " + Math.round((1 - pr / ol) * 100) + "٪ (وفّر " + (ol - pr) + " ج)";
+    else if (ol && ol <= pr) h.textContent = "السعر قبل الخصم لازم يكون أكبر من السعر الحالي.";
+    else h.textContent = "مفيش خصم على المنتج ده.";
   }
 
   function compress(file, cb) {
@@ -135,6 +147,7 @@
     var data = {
       name: name, price: price, cat: $("#fCat").value, desc: $("#fDesc").value.trim(),
       img: currentImg || "", order: Number($("#fOrder").value) || 999,
+      oldPrice: Number($("#fOld").value) || 0,
       active: $("#fActive").value === "1", updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     var id = $("#fId").value;
@@ -190,6 +203,16 @@
         items.textContent = (o.items || []).map(function (i) { return i.name + " × " + i.qty; }).join(" ، ");
         meta.appendChild(items);
         row.appendChild(meta);
+        var acts = document.createElement("div"); acts.className = "acts";
+        var del = document.createElement("button"); del.className = "dl"; del.textContent = "حذف";
+        del.onclick = function () {
+          if (!confirm("تحذف الطلب ده؟")) return;
+          db.collection("orders").doc(d.id).delete().then(loadOrders).catch(function (e) {
+            alert("مش قادر أحذف: " + (e.message || e));
+          });
+        };
+        acts.appendChild(del);
+        row.appendChild(acts);
         box.appendChild(row);
       });
     }).catch(function (e) {
@@ -263,6 +286,8 @@
     $("#seedBtn").onclick = seed;
     $("#refreshOrders").onclick = loadOrders;
     $("#saveSet").onclick = saveSettings;
+    $("#fPrice").addEventListener("input", updateDiscHint);
+    $("#fOld").addEventListener("input", updateDiscHint);
     $("#fImg").onchange = function (e) {
       var f = e.target.files && e.target.files[0];
       if (!f) return;

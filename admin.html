@@ -59,9 +59,15 @@
         <div class="field"><label for="fPrice">السعر (جنيه)</label><input id="fPrice" type="number" inputmode="numeric" min="1" placeholder="55"></div>
         <div class="field"><label for="fCat">التصنيف</label>
           <select id="fCat">
-            <option>كابلات</option><option>شواحن</option><option>سماعات</option><option>حوامل</option><option>منتجات</option>
+            <option>كابلات</option><option>شواحن</option><option>سماعات</option><option>حوامل</option>
+            <option>باور بانك</option><option>ملحقات</option><option>إضاءة وتصوير</option><option>منتجات</option>
           </select>
         </div>
+      </div>
+      <div class="field">
+        <label for="fOld">السعر قبل الخصم (جنيه)</label>
+        <input id="fOld" type="number" inputmode="numeric" min="0" placeholder="مثال: 65 — سيبها فاضية لو مفيش خصم">
+        <p class="hint" id="discHint">الخصم بيتحسب تلقائي من السعرين.</p>
       </div>
       <div class="field"><label for="fDesc">الوصف</label><textarea id="fDesc" placeholder="سطر أو اتنين عن المنتج"></textarea></div>
       <div class="field">

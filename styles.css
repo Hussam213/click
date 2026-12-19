@@ -135,3 +135,20 @@ footer a{color:var(--brand-d);font-weight:700}
 .imgprev{width:100%;max-height:180px;object-fit:contain;background:#faf9f7;border-radius:10px;border:1px solid var(--line);margin-top:8px}
 .hidden{display:none!important}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:90;box-shadow:var(--shadow)}
+
+/* ===== عروض وخصومات ===== */
+.ny-banner{background:linear-gradient(135deg,#ff5a1f,#e0290c);color:#fff;border-radius:var(--r);padding:12px 14px;margin:14px 0 0}
+.ny-in{display:flex;flex-direction:column;gap:2px}
+.ny-in b{font-size:16px}
+.ny-in span{font-size:13px;opacity:.95}
+.offers{margin:16px 0 4px}
+.offers-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.offers-head h2{margin:0;font-size:17px}
+.offers-head span{font-size:12px;color:var(--ink2)}
+.offers-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.offers-row::-webkit-scrollbar{display:none}
+.offers-row .card{min-width:150px;max-width:150px}
+.badge{position:absolute;top:6px;left:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:8px}
+.card .price s{color:#9aa0a6;font-size:13px;font-weight:600;margin-inline-start:6px}
+.pv-old{color:#9aa0a6;font-size:15px;font-weight:600;margin-inline-start:8px}
+.pv-badge{display:inline-block;background:#ffe7dc;color:#b5320b;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;margin-inline-start:8px;vertical-align:middle}

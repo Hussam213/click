@@ -103,6 +103,15 @@
     });
   }
 
+  function payLine() {
+    var dep = Number(CFG.deposit || 0);
+    if (dep > 0) {
+      return "<b>الدفع:</b> كاش عند الاستلام. عربون <b>" + dep + " ج</b> على فودافون كاش <b>" +
+        CFG.vodafoneCash + "</b> قبل ما نجهّز الطلب، والباقي كاش لما توصلك.";
+    }
+    return "<b>الدفع:</b> كاش عند الاستلام لما الطلب يوصلك.";
+  }
+
   function hasDiscount(p) { return p.oldPrice && Number(p.oldPrice) > Number(p.price); }
   function discPct(p) { return hasDiscount(p) ? Math.round((1 - p.price / p.oldPrice) * 100) : 0; }
 
@@ -143,7 +152,7 @@
     v.appendChild(pv);
     v.appendChild(el("div", "d", p.desc || ""));
     var note = el("div", "note");
-    note.innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br><b>الدفع:</b> كاش عند الاستلام، وعربون " + CFG.deposit + " ج على فودافون كاش (" + CFG.vodafoneCash + ") قبل ما نجهّز الطلب.";
+    note.innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br>" + payLine();
     v.appendChild(note);
     var b = el("button", "btn btn-primary", "أضف للسلة");
     b.onclick = function () { addToCart(p.id); closeModal("productModal"); };
@@ -367,8 +376,7 @@
     var wa = "https://wa.me/" + CFG.whatsapp;
     $("#waFoot").href = wa; $("#waFoot").textContent = "+" + CFG.whatsapp;
     $("#mailFoot").href = "mailto:" + CFG.email; $("#mailFoot").textContent = CFG.email;
-    $("#payNote").innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br><b>الدفع:</b> كاش عند الاستلام. عربون <b>" + CFG.deposit +
-      " ج</b> على فودافون كاش <b>" + CFG.vodafoneCash + "</b> قبل ما نجهّز الطلب، والباقي كاش لما توصلك.";
+    $("#payNote").innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br>" + payLine();
     var badges = document.querySelector(".hero .badges");
     if (badges && !document.getElementById("deliveryBadge")) {
       var db = document.createElement("span");

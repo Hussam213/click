@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كليك — إكسسوارات الموبايل | المراغة وسوهاج</title>
+<meta name="description" content="كليك: كابلات وشواحن وسماعات وحوامل موبايل بأسعار مناسبة. توصيل في المراغة وسوهاج، والدفع كاش عند الاستلام.">
+<meta name="theme-color" content="#141922">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <span class="logo">كليك<span>.</span></span>
+        <span class="tag" id="tagline">إكسسوارات الموبايل — المراغة وسوهاج</span>
+      </a>
+      <button class="cart-btn" id="cartBtn">السلة <span class="n" id="cartCount">0</span></button>
+    </div>
+    <div class="searchrow">
+      <input id="search" type="search" placeholder="ابحث: كابل، شاحن، سماعة، حامل..." autocomplete="off">
+    </div>
+    <nav class="cats" id="cats"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>إكسسوارات موبايل تستاهل تدفع فيها</h1>
+    <p>كابلات وشواحن وسماعات وحوامل — بضاعة مضمونة وأسعار في متناول اليد.</p>
+    <div class="badges">
+      <span>الدفع كاش عند الاستلام</span>
+      <span>توصيل في المراغة وسوهاج</span>
+      <span>عربون ٥٠ ج على فودافون كاش</span>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="empty" hidden>مفيش حاجة بالاسم ده. جرّب كلمة تانية.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>كليك</b> — إكسسوارات الموبايل</div>
+    <div>المراغة، سوهاج — توصيل بنفسي داخل المراغة وسوهاج، والشحن لباقي المحافظات على العميل.</div>
+    <div>واتساب: <a id="waFoot" href="#">—</a></div>
+    <div>إيميل: <a id="mailFoot" href="#">—</a></div>
+    <div><a href="admin.html" style="font-size:12px;color:#9aa0a6">لوحة التحكم</a></div>
+  </div>
+</footer>
+
+<!-- سلة -->
+<div class="drawer" id="drawer" hidden>
+  <div class="mask" data-close="drawer"></div>
+  <div class="panel">
+    <div class="head">
+      <h2>السلة</h2>
+      <button class="x" data-close="drawer">✕</button>
+    </div>
+    <div class="items" id="cartItems"></div>
+    <div class="foot">
+      <div class="total"><span>الإجمالي</span><span id="cartTotal">0 ج</span></div>
+      <button class="btn btn-primary" id="goOrder">إتمام الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- تفاصيل منتج -->
+<div class="modal" id="productModal" hidden>
+  <div class="mask" data-close="productModal"></div>
+  <div class="sheet">
+    <div class="product-view" id="productView"></div>
+  </div>
+</div>
+
+<!-- الطلب -->
+<div class="modal" id="orderModal" hidden>
+  <div class="mask" data-close="orderModal"></div>
+  <div class="sheet">
+    <h2>إتمام الطلب</h2>
+    <p class="sub">اكتب بياناتك، وهنبعت الطلب لصاحب المحل على طول.</p>
+    <div id="orderMsg"></div>
+    <div class="summary" id="orderSummary"></div>
+    <div class="field">
+      <label for="cName">اسمك</label>
+      <input id="cName" autocomplete="name" placeholder="مثال: أحمد محمد">
+    </div>
+    <div class="field">
+      <label for="cPhone">رقم الموبايل (واتساب)</label>
+      <input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+    </div>
+    <div class="field">
+      <label for="cAddr">العنوان</label>
+      <input id="cAddr" autocomplete="street-address" placeholder="المراغة — اسم الشارع / علامة مميزة">
+    </div>
+    <div class="field">
+      <label for="cNote">ملاحظات (اختياري)</label>
+      <input id="cNote" placeholder="مثال: عايز الكابل أسود">
+    </div>
+    <div class="note" id="payNote"></div>
+    <button class="btn btn-primary" id="sendOrder">إرسال الطلب</button>
+    <div style="height:8px"></div>
+    <button class="btn btn-wa" id="sendWa">إرسال على واتساب</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="store.js"></script>
+</body>
+</html>

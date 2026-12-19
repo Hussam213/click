@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — كليك</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <span class="logo">كليك<span>.</span></span>
+        <span class="tag">لوحة التحكم</span>
+      </a>
+      <button class="cart-btn hidden" id="logoutBtn">خروج</button>
+    </div>
+  </div>
+</header>
+
+<div class="admin-wrap">
+
+  <!-- تسجيل الدخول -->
+  <div class="panel" id="loginBox">
+    <h2>دخول صاحب المحل</h2>
+    <p class="hint">بالإيميل وكلمة السر اللي عملتهم لحسابك.</p>
+    <div id="loginMsg"></div>
+    <div class="field">
+      <label for="lEmail">الإيميل</label>
+      <input id="lEmail" type="email" autocomplete="username" placeholder="you@gmail.com">
+    </div>
+    <div class="field">
+      <label for="lPass">كلمة السر</label>
+      <input id="lPass" type="password" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" id="loginBtn">دخول</button>
+  </div>
+
+  <!-- المحتوى بعد الدخول -->
+  <div id="app" class="hidden">
+
+    <div class="panel">
+      <h2>المنتجات</h2>
+      <div class="plist" id="plist"></div>
+      <p class="hint" id="plistHint"></p>
+      <div style="height:10px"></div>
+      <button class="btn btn-ghost" id="seedBtn">تحميل الـ١٠ منتجات الأساسية</button>
+    </div>
+
+    <div class="panel">
+      <h2 id="formTitle">إضافة منتج</h2>
+      <input type="hidden" id="fId">
+      <div class="field"><label for="fName">اسم المنتج</label><input id="fName" placeholder="مثال: كابل شحن Type-C"></div>
+      <div class="row2">
+        <div class="field"><label for="fPrice">السعر (جنيه)</label><input id="fPrice" type="number" inputmode="numeric" min="1" placeholder="55"></div>
+        <div class="field"><label for="fCat">التصنيف</label>
+          <select id="fCat">
+            <option>كابلات</option><option>شواحن</option><option>سماعات</option><option>حوامل</option><option>منتجات</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="fDesc">الوصف</label><textarea id="fDesc" placeholder="سطر أو اتنين عن المنتج"></textarea></div>
+      <div class="field">
+        <label for="fImg">صورة المنتج</label>
+        <input id="fImg" type="file" accept="image/*">
+        <p class="hint">صوّر المنتج بالموبايل. الصورة بتتصغّر تلقائي قبل الرفع.</p>
+        <img class="imgprev hidden" id="imgPrev" alt="">
+        <input id="fImgUrl" class="hidden">
+      </div>
+      <div class="row2">
+        <div class="field"><label for="fOrder">ترتيب الظهور</label><input id="fOrder" type="number" min="1" value="1"></div>
+        <div class="field"><label for="fActive">ظاهر في المتجر</label>
+          <select id="fActive"><option value="1">نعم</option><option value="0">لا</option></select>
+        </div>
+      </div>
+      <div id="formMsg"></div>
+      <button class="btn btn-primary" id="saveBtn">حفظ المنتج</button>
+      <div style="height:8px"></div>
+      <button class="btn btn-ghost" id="cancelBtn">إلغاء التعديل</button>
+    </div>
+
+    <div class="panel">
+      <h2>الطلبات</h2>
+      <div id="orders" class="plist"></div>
+      <p class="hint">الطلبات اللي جاية من الموقع. ولو الإيميل وقف، الطلبات هنا موجودة.</p>
+      <div style="height:8px"></div>
+      <button class="btn btn-ghost" id="refreshOrders">تحديث</button>
+    </div>
+
+    <div class="panel">
+      <h2>إعدادات المتجر</h2>
+      <div class="row2">
+        <div class="field"><label for="sWa">رقم واتساب (دولي بدون +)</label><input id="sWa" placeholder="201032240733"></div>
+        <div class="field"><label for="sCash">رقم فودافون كاش</label><input id="sCash" placeholder="01032240733"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="sDep">العربون (جنيه)</label><input id="sDep" type="number" min="0" placeholder="50"></div>
+        <div class="field"><label for="sMail">إيميل الطلبات</label><input id="sMail" placeholder="you@gmail.com"></div>
+      </div>
+      <div class="field"><label for="sNote">جملة التوصيل</label><input id="sNote" placeholder="توصيل في المراغة وسوهاج، والشحن لباقي المحافظات على العميل."></div>
+      <div id="setMsg"></div>
+      <button class="btn btn-primary" id="saveSet">حفظ الإعدادات</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

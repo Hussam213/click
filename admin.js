@@ -44,6 +44,8 @@
     if (c.indexOf("invalid-email") >= 0) return "الإيميل مش صحيح.";
     if (c.indexOf("too-many") >= 0) return "محاولات كتير. استنى شوية.";
     if (c.indexOf("operation-not-allowed") >= 0) return "الدخول بالإيميل مش مفعّل.";
+    if (c.indexOf("email-already-in-use") >= 0) return "الإيميل ده عليه حساب بالفعل. استخدم زرار الدخول.";
+    if (c.indexOf("weak-password") >= 0) return "كلمة السر قصيرة، ٦ حروف على الأقل.";
     return "مش عارف أدخّلك: " + (e && e.message ? e.message : c);
   }
 
@@ -235,6 +237,26 @@
         msg($("#loginMsg"), loginErr(e), false);
       });
     };
+    if (location.hash === "#setup") {
+      var sb = document.createElement("button");
+      sb.className = "btn btn-ghost"; sb.style.marginTop = "8px";
+      sb.textContent = "إنشاء الحساب";
+      sb.onclick = function () {
+        var em = $("#lEmail").value.trim(), pw = $("#lPass").value;
+        if (!em || !pw) return msg($("#loginMsg"), "اكتب الإيميل وكلمة السر (٦ حروف على الأقل).", false);
+        auth.createUserWithEmailAndPassword(em, pw).then(function () {
+          msg($("#loginMsg"), "تم إنشاء الحساب ✓", true);
+          db.collection("settings").doc("store").get().then(function (d) {
+            if (!d.exists) db.collection("settings").doc("store").set({
+              whatsapp: CFG.whatsapp, email: CFG.email, deposit: CFG.deposit,
+              vodafoneCash: CFG.vodafoneCash,
+              shipNote: "توصيل في المراغة وسوهاج، والشحن لباقي المحافظات على العميل."
+            });
+          });
+        }).catch(function (e) { msg($("#loginMsg"), loginErr(e), false); });
+      };
+      $("#loginBox").appendChild(sb);
+    }
     $("#logoutBtn").onclick = function () { auth.signOut(); };
     $("#saveBtn").onclick = saveProduct;
     $("#cancelBtn").onclick = resetForm;

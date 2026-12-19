@@ -221,11 +221,21 @@
   }
 
   function postForm(url, data) {
-    return fetch(url, {
+    var ctl = null, timer = null;
+    try { ctl = new AbortController(); } catch (e) {}
+    var opts = {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
-    }).then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : Promise.reject(new Error("HTTP " + r.status)); });
+    };
+    if (ctl) {
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () { ctl.abort(); }, 7000);
+    }
+    return fetch(url, opts).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.ok ? r.json().catch(function () { return {}; }) : Promise.reject(new Error("HTTP " + r.status));
+    }, function (e) { if (timer) clearTimeout(timer); return Promise.reject(e); });
   }
 
   function sendEmail(o) {
@@ -244,7 +254,7 @@
     };
     var tries = [];
     if (CFG.web3formsKey) {
-      var w = Object.assign({ access_key: CFG.web3formsKey, from_name: "متجر كليك" }, common);
+      var w = Object.assign({ access_key: CFG.web3formsKey, from_name: "متجر كليك", subject: common.subject }, common);
       tries.push(postForm("https://api.web3forms.com/submit", w));
     }
     var f = Object.assign({

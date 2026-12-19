@@ -41,6 +41,7 @@
         arr.push({
           id: d.id, name: v.name || "", price: Number(v.price || 0),
           cat: v.cat || "منتجات", img: v.img || "", desc: v.desc || "",
+          oldPrice: Number(v.oldPrice || 0),
           order: (v.order == null ? 999 : Number(v.order))
         });
       });

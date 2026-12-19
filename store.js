@@ -130,7 +130,7 @@
     v.appendChild(el("div", "p", money(p.price)));
     v.appendChild(el("div", "d", p.desc || ""));
     var note = el("div", "note");
-    note.innerHTML = "<b>الدفع:</b> كاش عند الاستلام، وعربون " + CFG.deposit + " ج على فودافون كاش (" + CFG.vodafoneCash + ").";
+    note.innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br><b>الدفع:</b> كاش عند الاستلام، وعربون " + CFG.deposit + " ج على فودافون كاش (" + CFG.vodafoneCash + ") قبل ما نجهّز الطلب.";
     v.appendChild(note);
     var b = el("button", "btn btn-primary", "أضف للسلة");
     b.onclick = function () { addToCart(p.id); closeModal("productModal"); };
@@ -322,8 +322,15 @@
     var wa = "https://wa.me/" + CFG.whatsapp;
     $("#waFoot").href = wa; $("#waFoot").textContent = "+" + CFG.whatsapp;
     $("#mailFoot").href = "mailto:" + CFG.email; $("#mailFoot").textContent = CFG.email;
-    $("#payNote").innerHTML = "<b>الدفع:</b> كاش عند الاستلام. عربون <b>" + CFG.deposit +
-      " ج</b> على فودافون كاش <b>" + CFG.vodafoneCash + "</b> قبل الشحن، والباقي كاش لما توصلك.";
+    $("#payNote").innerHTML = "<b>الطلب بيوصلك في ٢-٣ أيام.</b><br><b>الدفع:</b> كاش عند الاستلام. عربون <b>" + CFG.deposit +
+      " ج</b> على فودافون كاش <b>" + CFG.vodafoneCash + "</b> قبل ما نجهّز الطلب، والباقي كاش لما توصلك.";
+    var badges = document.querySelector(".hero .badges");
+    if (badges && !document.getElementById("deliveryBadge")) {
+      var db = document.createElement("span");
+      db.id = "deliveryBadge";
+      db.textContent = "الطلب بيوصلك في ٢-٣ أيام";
+      badges.insertBefore(db, badges.firstChild);
+    }
   }
 
   /* ---------- boot ---------- */

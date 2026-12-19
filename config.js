@@ -7,7 +7,7 @@ window.CLICK_CONFIG = {
   deposit: 50,                        // العربون بالجنيه على فودافون كاش
   vodafoneCash: "01032240733",        // رقم فودافون كاش
   // مفتاح Web3Forms (لو فاضي هيستخدم FormSubmit تلقائيًا)
-  web3formsKey: "",
+  web3formsKey: "e38bae22-139d-43f8-be45-d0749c28eb66",
   firebase: {
     apiKey: "AIzaSyCnge61BpzEDA8Y1FbdS6ZUDj2G5pVUriI",
     authDomain: "click-store-9315d.firebaseapp.com",

@@ -3,7 +3,7 @@ window.CLICK_CONFIG = {
   storeName: "كليك",
   tagline: "إكسسوارات الموبايل — المراغة وسوهاج",
   whatsapp: "201032240733",          // رقم واتساب بصيغة دولية بدون +
-  email: "ayophussam21@gmail.com",   // الإيميل اللي توصله الطلبات
+  email: "clickstore.eg2026@gmail.com",   // الإيميل اللي توصله الطلبات
   deposit: 50,                        // العربون بالجنيه على فودافون كاش
   vodafoneCash: "01032240733",        // رقم فودافون كاش
   // مفتاح Web3Forms (لو فاضي هيستخدم FormSubmit تلقائيًا)
